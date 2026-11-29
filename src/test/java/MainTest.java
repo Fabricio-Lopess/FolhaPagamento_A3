@@ -9,6 +9,7 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -190,6 +191,58 @@ public class MainTest {
             // Restaura a entrada e saída originais
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
+        }
+    }
+    @Test
+    void naoDeveAceitarSalarioNegativo() {
+
+        // Simula os dados digitados pelo usuário
+        String entrada = "1005\nPedro Silva\n-1.00\n2000.00\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+        Locale localeOriginal = Locale.getDefault();
+
+        ByteArrayOutputStream saida =
+                new ByteArrayOutputStream();
+
+        try {
+            Locale.setDefault(Locale.US);
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            System.setOut(new PrintStream(saida));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador padrão
+            Main.CadastraColaborador(colaboradores, 1);
+
+            // Verifica se o cadastro foi realizado após corrigir o salário
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica se a mensagem de salário inválido foi apresentada
+            assertTrue(saida.toString().contains(
+                    "Entrada invalida. Digite um salario nao negativo."
+            ));
+
+            // Verifica se o salário válido foi aceito
+            assertEquals(2000.00, cadastrado.getSalarioBase(), 0.01);
+
+            // Verifica os demais dados
+            assertEquals(1005, cadastrado.getMatricula());
+            assertEquals("Pedro Silva", cadastrado.getNome());
+
+        } finally {
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+            Locale.setDefault(localeOriginal);
         }
     }
 }
