@@ -1,0 +1,196 @@
+import org.example.ColaboradorComissionado;
+import org.example.ColaboradorProducao;
+import org.example.Main;
+import org.example.colaborador;
+import org.junit.jupiter.api.Test;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class MainTest {
+
+    @Test
+    void deveCadastrarColaboradorPadrao() {
+
+        // Simula os dados digitados pelo usuário
+        String entrada = "1001\nAna Souza\n3000,00\n";
+
+        InputStream entradaOriginal = System.in;
+
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador padrão
+            Main.CadastraColaborador(colaboradores, 1);
+
+            // Verifica se o colaborador foi adicionado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica os dados cadastrados
+            assertEquals(1001, cadastrado.getMatricula());
+            assertEquals("Ana Souza", cadastrado.getNome());
+            assertEquals(3000.00, cadastrado.getSalarioBase(), 0.01);
+
+        } finally {
+            // Restaura a entrada original
+            System.setIn(entradaOriginal);
+        }
+    }
+
+    @Test
+    void deveCadastrarColaboradorComissionado() {
+
+        // Simula os dados digitados pelo usuário
+        String entrada = "1002\nBruno Lima\n2000\n10000\n5\n";
+
+        InputStream entradaOriginal = System.in;
+
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador comissionado
+            Main.CadastraColaborador(colaboradores, 2);
+
+            // Verifica se o colaborador foi adicionado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica os dados cadastrados
+            assertEquals(1002, cadastrado.getMatricula());
+            assertEquals("Bruno Lima", cadastrado.getNome());
+            assertEquals(2000.00, cadastrado.getSalarioBase(), 0.01);
+
+            // Verifica se o colaborador é comissionado
+            assertInstanceOf(ColaboradorComissionado.class, cadastrado);
+
+            // Converte para colaborador comissionado
+            ColaboradorComissionado comissionado =
+                    (ColaboradorComissionado) cadastrado;
+
+            // Verifica os dados específicos do comissionado
+            assertEquals(10000.00, comissionado.getValorVendas(), 0.01);
+            assertEquals(5.00, comissionado.getPercentualComissao(), 0.01);
+
+        } finally {
+            // Restaura a entrada original
+            System.setIn(entradaOriginal);
+        }
+    }
+
+    @Test
+    void deveCadastrarColaboradorProducao() {
+
+        // Simula os dados digitados pelo usuário
+        String entrada = "1003\nCarla Dias\n1800\n200\n2,50\n";
+
+        InputStream entradaOriginal = System.in;
+
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador por produção
+            Main.CadastraColaborador(colaboradores, 3);
+
+            // Verifica se o colaborador foi adicionado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica os dados cadastrados
+            assertEquals(1003, cadastrado.getMatricula());
+            assertEquals("Carla Dias", cadastrado.getNome());
+            assertEquals(1800.00, cadastrado.getSalarioBase(), 0.01);
+
+            // Verifica se o colaborador é por produção
+            assertInstanceOf(ColaboradorProducao.class, cadastrado);
+
+            // Converte para colaborador por produção
+            ColaboradorProducao producao =
+                    (ColaboradorProducao) cadastrado;
+
+            // Verifica os dados específicos da produção
+            assertEquals(200, producao.getQuantidadePecas());
+            assertEquals(2.50, producao.getValorPorPeca(), 0.01);
+
+        } finally {
+            // Restaura a entrada original
+            System.setIn(entradaOriginal);
+        }
+    }
+    @Test
+    void naoDeveCadastrarColaboradorComNomeVazio() {
+
+        // Simula os dados digitados pelo usuário
+        String entrada = "1004\n   \nCarlos Silva\n1800,0\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida =
+                new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            System.setOut(new PrintStream(saida));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador padrão
+            Main.CadastraColaborador(colaboradores, 1);
+
+            // Verifica se o colaborador foi adicionado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica se o nome vazio foi recusado
+            assertTrue(saida.toString().contains(
+                    "Nome invalido. Por favor, digite um nome nao vazio."
+            ));
+
+            // Verifica se o nome válido foi aceito
+            assertEquals("Carlos Silva", cadastrado.getNome());
+
+            // Verifica os demais dados
+            assertEquals(1004, cadastrado.getMatricula());
+            assertEquals(1800.00, cadastrado.getSalarioBase(), 0.01);
+
+        } finally {
+            // Restaura a entrada e saída originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+        }
+    }
+}
+
