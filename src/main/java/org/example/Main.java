@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class Main {
 
@@ -118,29 +119,35 @@ public class Main {
         String nome;
         double salarioBase;
 
-        System.out.println("Cadastro de Colaborador:");
+            try {
+                System.out.println("Cadastro de Colaborador:");
 
-            System.out.print("Digite a matrícula do colaborador (0 para voltar): ");
-            matricula = scanner.nextInt();
+                System.out.print("Digite a matrícula do colaborador (0 para voltar): ");
+                matricula = scanner.nextInt();
 
-            // Verifica se o usuário deseja sair
-            if (matricula == 0) {
-                System.out.println("Cadastro cancelado!");
-                return;
-            } else {
-
-                if (matricula < 0) {
-                    System.out.println("Matrícula inválida!");
+                // Verifica se o usuário deseja sair
+                if (matricula == 0) {
+                    System.out.println("Cadastro cancelado!");
                     return;
-                }
-                // Verifica se a matrícula já existe
-                for (colaborador colaborador : colaboradores) {
-                    if (colaborador.getMatricula() == matricula) {
-                        System.out.println("Matrícula já cadastrada! Digite outra.");
+                } else {
+
+                    if (matricula < 0) {
+                        System.out.println("Matrícula inválida!");
                         return;
                     }
+                    // Verifica se a matrícula já existe
+                    for (colaborador colaborador : colaboradores) {
+                        if (colaborador.getMatricula() == matricula) {
+                            System.out.println("Matrícula já cadastrada! Digite outra.");
+                            return;
+                        }
+                    }
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrada inválida, digite apenas números inteiros!");
+                return;
             }
+
 
         // Consome a quebra de linha deixada pelo nextInt()
         scanner.nextLine();
