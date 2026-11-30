@@ -286,5 +286,72 @@ public class MainTest {
             Locale.setDefault(localeOriginal);
         }
     }
+    @Test
+    void naoDeveAceitarVendasNegativas() {
+
+        // Simula os dados digitados pelo usuário:
+        // Matrícula: 1007
+        // Nome: João Silva
+        // Salário base: 2000
+        // Vendas: -100 (inválido)
+        // Vendas: 500 (válido)
+        // Percentual de comissão: 5
+        String entrada = "1007\nJoao Silva\n2000\n-100\n500\n5\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+        Locale localeOriginal = Locale.getDefault();
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            Locale.setDefault(Locale.US);
+
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            System.setOut(new PrintStream(saida));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador comissionado
+            Main.CadastraColaborador(colaboradores, 2);
+
+            // Verifica se o colaborador foi cadastrado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica se o colaborador é comissionado
+            assertInstanceOf(ColaboradorComissionado.class, cadastrado);
+
+            ColaboradorComissionado comissionado =
+                    (ColaboradorComissionado) cadastrado;
+
+            // Verifica se a mensagem de erro sobre vendas foi exibida
+            assertTrue(saida.toString().contains("Entrada invalida. Por favor, digite um numero nao negativo para o valor das vendas."));
+
+            // Verifica se o valor negativo foi recusado
+            // e o valor válido foi aceito
+            assertEquals(500.00, comissionado.getValorVendas(), 0.01);
+
+            // Verifica os demais dados do colaborador
+            assertEquals(1007, cadastrado.getMatricula());
+            assertEquals("Joao Silva", cadastrado.getNome());
+            assertEquals(2000.00, cadastrado.getSalarioBase(), 0.01);
+
+            // Verifica o percentual de comissão
+            assertEquals(5.00, comissionado.getPercentualComissao(), 0.01);
+
+        } finally {
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+            Locale.setDefault(localeOriginal);
+        }
+    }
 }
 
