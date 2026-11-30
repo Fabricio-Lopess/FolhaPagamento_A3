@@ -148,7 +148,7 @@ public class MainTest {
     void naoDeveCadastrarColaboradorComNomeVazio() {
 
         // Simula os dados digitados pelo usuário
-        String entrada = "1004\n   \nCarlos Silva\n1800,0\n";
+        String entrada = "1004\n   \nAna Souza\n1800,0\n";
 
         InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
@@ -181,7 +181,7 @@ public class MainTest {
             ));
 
             // Verifica se o nome válido foi aceito
-            assertEquals("Carlos Silva", cadastrado.getNome());
+            assertEquals("Ana Souza", cadastrado.getNome());
 
             // Verifica os demais dados
             assertEquals(1004, cadastrado.getMatricula());
@@ -197,7 +197,7 @@ public class MainTest {
     void naoDeveAceitarSalarioNegativo() {
 
         // Simula os dados digitados pelo usuário
-        String entrada = "1005\nPedro Silva\n-1.00\n2000.00\n";
+        String entrada = "1005\nAna Souza\n-1.00\n2000.00\n";
 
         InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
@@ -236,12 +236,53 @@ public class MainTest {
 
             // Verifica os demais dados
             assertEquals(1005, cadastrado.getMatricula());
-            assertEquals("Pedro Silva", cadastrado.getNome());
+            assertEquals("Ana Souza", cadastrado.getNome());
 
         } finally {
             // Restaura as configurações originais
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
+            Locale.setDefault(localeOriginal);
+        }
+    }
+    @Test
+    void deveAceitarSalarioBaseZero() {
+
+        // Simula os dados digitados pelo usuário
+        String entrada = "1006\nAna Souza\n0.00\n";
+
+        InputStream entradaOriginal = System.in;
+        Locale localeOriginal = Locale.getDefault();
+
+        try {
+            Locale.setDefault(Locale.US);
+
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador padrão
+            Main.CadastraColaborador(colaboradores, 1);
+
+            // Verifica se o colaborador foi adicionado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica os dados cadastrados
+            assertEquals(1006, cadastrado.getMatricula());
+            assertEquals("Ana Souza", cadastrado.getNome());
+
+            // Verifica se o salário zero foi aceito
+            assertEquals(0.00, cadastrado.getSalarioBase(), 0.01);
+
+        } finally {
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
             Locale.setDefault(localeOriginal);
         }
     }
