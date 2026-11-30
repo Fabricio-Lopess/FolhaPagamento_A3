@@ -29,11 +29,22 @@ public class colaborador {
         return matricula;
     }
 
+    public void setMatricula(int matricula) {
+        this.matricula = matricula;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
     public String getNome() {
         return nome;
     }
 
     public double getSalarioBase() {
         return salarioBase;
+    }
+
+    public void setSalarioBase(double novoSalario) {
     }
 }
