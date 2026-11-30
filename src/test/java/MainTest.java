@@ -560,5 +560,35 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+    @Test
+    void naoDeveAceitarLetrasNoSalario() {
+
+        // Informa matrícula, nome e letras no salário
+        String entrada = "1011\nAna Souza\nabc\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream(entrada.getBytes()));
+            System.setOut(new PrintStream(saida));
+
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            Main.CadastraColaborador(colaboradores, 1);
+
+            // Verifica se nenhum colaborador foi cadastrado
+            assertEquals(0, colaboradores.size());
+
+            // Verifica se o programa apresentou uma mensagem de erro
+            assertTrue(saida.toString().contains("Entrada invalida. Digite um numero valido para o salario base."));
+
+        } finally {
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+        }
+    }
 }
 
