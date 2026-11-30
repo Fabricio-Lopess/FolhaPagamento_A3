@@ -99,17 +99,22 @@ public class Main {
             System.out.println("6 - Lista cadastro");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
-            opcao = scanner.nextInt();
 
-            if (opcao >= 0 && opcao <= 6)
-            {
-                break; // Sai do loop se a opção for válida
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+            } else {
+                System.out.println("Entrada inválida! Digite uma opção numérica.");
+                scanner.next();
+                continue;
             }
-            else
-            {
+
+            if (opcao >= 0 && opcao <= 6) {
+                break;
+            } else {
                 System.out.println("Opcao invalida. Tente novamente.");
             }
         }
+
         return opcao;
     }
 
