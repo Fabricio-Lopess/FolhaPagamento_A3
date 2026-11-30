@@ -85,7 +85,7 @@ public class Main {
         }
     }
 
-    private static int menu() {
+    public static int menu() {
         Scanner scanner = new Scanner(System.in);
         int opcao;
 

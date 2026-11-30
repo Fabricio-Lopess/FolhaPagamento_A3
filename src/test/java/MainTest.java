@@ -590,5 +590,35 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+    @Test
+    void naoDeveAceitarLetrasNaOpcaoMenu() {
+
+        // Simula a digitação de letras e depois uma opção válida (0)
+        String entrada = "abc\n0\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream(entrada.getBytes()));
+            System.setOut(new PrintStream(saida));
+
+            // Executa o menu
+            int opcao = Main.menu();
+
+            // Verifica se o programa aceitou a opção válida
+            assertEquals(0, opcao);
+
+            // Verifica se a mensagem de erro foi exibida
+            assertTrue(saida.toString().contains("Entrada inválida! Digite uma opção numérica."));
+
+        } finally {
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+        }
+    }
 }
 
