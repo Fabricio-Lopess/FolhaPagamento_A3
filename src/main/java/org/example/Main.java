@@ -78,6 +78,7 @@ public class Main {
                 case 4 -> gerarFolhaPagamento(colaboradores);
                 case 5 -> exibirResumoFolhaPagamento(colaboradores);
                 case 6 -> listarColaboradores(colaboradores);
+                case 7 -> editarColaborador(colaboradores);
                 case 0 -> System.out.println("Saindo do programa...");
                 default -> System.out.println("Opcao invalida.");
             }
@@ -97,6 +98,7 @@ public class Main {
             System.out.println("4 - Gerar folha de pagamento");
             System.out.println("5 - Exibir resumo da folha de pagamento");
             System.out.println("6 - Lista cadastro");
+            System.out.println("7 - Editar cadastro de colaborador");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
 
@@ -108,7 +110,7 @@ public class Main {
                 continue;
             }
 
-            if (opcao >= 0 && opcao <= 6) {
+            if (opcao >= 0 && opcao <= 7) {
                 break;
             } else {
                 System.out.println("Opcao invalida. Tente novamente.");
@@ -351,6 +353,301 @@ public class Main {
         for (colaborador c : colaboradores) {
             c.exibirDados();
             System.out.println("------------------------");
+        }
+    }
+    public static void editarColaborador(List<colaborador> colaboradores) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("===== EDITAR COLABORADOR =====");
+
+        int matriculaBusca;
+
+        // Solicita a matrícula do colaborador que será editado
+        while (true) {
+            System.out.print("Digite a matrícula do colaborador: ");
+
+            if (scanner.hasNextInt()) {
+                matriculaBusca = scanner.nextInt();
+                scanner.nextLine();
+                break;
+            } else {
+                System.out.println("Matrícula inválida! Digite um número.");
+                scanner.nextLine();
+            }
+        }
+
+        // Procura o colaborador pela matrícula
+        colaborador colaboradorEncontrado = null;
+
+        for (colaborador c : colaboradores) {
+            if (c.getMatricula() == matriculaBusca) {
+                colaboradorEncontrado = c;
+                break;
+            }
+        }
+
+        // Verifica se o colaborador foi encontrado
+        if (colaboradorEncontrado == null) {
+            System.out.println("Colaborador não encontrado!");
+            return;
+        }
+
+        System.out.println("\nColaborador encontrado:");
+        colaboradorEncontrado.exibirDados();
+
+        int opcao;
+
+        // Exibe o menu de edição
+        while (true) {
+
+            System.out.println("\n===== MENU DE EDIÇÃO =====");
+            System.out.println("1 - Editar matrícula");
+            System.out.println("2 - Editar nome");
+            System.out.println("3 - Editar salário base");
+
+            if (colaboradorEncontrado instanceof ColaboradorComissionado) {
+                System.out.println("4 - Editar valor das vendas");
+                System.out.println("5 - Editar percentual de comissão");
+            }
+
+            if (colaboradorEncontrado instanceof ColaboradorProducao) {
+                System.out.println("6 - Editar valor por peça");
+                System.out.println("7 - Editar quantidade de peças");
+            }
+
+            System.out.println("0 - Voltar");
+            System.out.print("Escolha uma opção: ");
+
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+                scanner.nextLine();
+            } else {
+                System.out.println("Opção inválida! Digite um número.");
+                scanner.nextLine();
+                continue;
+            }
+
+            if (opcao == 0) {
+                System.out.println("Edição encerrada!");
+                return;
+            }
+
+            switch (opcao) {
+
+                case 1 -> {
+                    int novaMatricula;
+
+                    while (true) {
+                        System.out.print("Digite a nova matrícula: ");
+
+                        if (!scanner.hasNextInt()) {
+                            System.out.println("Matrícula inválida!");
+                            scanner.nextLine();
+                            continue;
+                        }
+
+                        novaMatricula = scanner.nextInt();
+                        scanner.nextLine();
+
+                        if (novaMatricula <= 0) {
+                            System.out.println("A matrícula deve ser positiva!");
+                            continue;
+                        }
+
+                        boolean existe = false;
+
+                        for (colaborador c : colaboradores) {
+                            if (c.getMatricula() == novaMatricula
+                                    && c != colaboradorEncontrado) {
+                                existe = true;
+                                break;
+                            }
+                        }
+
+                        if (existe) {
+                            System.out.println("Essa matrícula já está cadastrada!");
+                        } else {
+                            break;
+                        }
+                    }
+
+                    colaboradorEncontrado.setMatricula(novaMatricula);
+                    System.out.println("Matrícula atualizada!");
+                }
+
+                case 2 -> {
+                    String novoNome;
+
+                    while (true) {
+                        System.out.print("Digite o novo nome: ");
+                        novoNome = scanner.nextLine();
+
+                        if (!novoNome.trim().isEmpty()) {
+                            break;
+                        }
+
+                        System.out.println("Nome inválido! Digite um nome não vazio.");
+                    }
+
+                    colaboradorEncontrado.setNome(novoNome);
+                    System.out.println("Nome atualizado!");
+                }
+
+                case 3 -> {
+                    double novoSalario;
+
+                    while (true) {
+                        System.out.print("Digite o novo salário base: ");
+
+                        if (scanner.hasNextDouble()) {
+                            novoSalario = scanner.nextDouble();
+                            scanner.nextLine();
+
+                            if (novoSalario >= 0) {
+                                break;
+                            }
+
+                            System.out.println("O salário não pode ser negativo!");
+                        } else {
+                            System.out.println("Digite um valor numérico válido!");
+                            scanner.nextLine();
+                        }
+                    }
+
+                    colaboradorEncontrado.setSalarioBase(novoSalario);
+                    System.out.println("Salário base atualizado!");
+                }
+
+                case 4 -> {
+                    if (colaboradorEncontrado instanceof ColaboradorComissionado c) {
+
+                        double novasVendas;
+
+                        while (true) {
+                            System.out.print("Digite o novo valor das vendas: ");
+
+                            if (scanner.hasNextDouble()) {
+                                novasVendas = scanner.nextDouble();
+                                scanner.nextLine();
+
+                                if (novasVendas >= 0) {
+                                    break;
+                                }
+
+                                System.out.println("As vendas não podem ser negativas!");
+                            } else {
+                                System.out.println("Digite um valor numérico válido!");
+                                scanner.nextLine();
+                            }
+                        }
+
+                        c.setValorVendas(novasVendas);
+                        System.out.println("Valor das vendas atualizado!");
+
+                    } else {
+                        System.out.println("Opção indisponível para este colaborador!");
+                    }
+                }
+
+                case 5 -> {
+                    if (colaboradorEncontrado instanceof ColaboradorComissionado c) {
+
+                        double novoPercentual;
+
+                        while (true) {
+                            System.out.print("Digite o novo percentual de comissão: ");
+
+                            if (scanner.hasNextDouble()) {
+                                novoPercentual = scanner.nextDouble();
+                                scanner.nextLine();
+
+                                if (novoPercentual >= 0) {
+                                    break;
+                                }
+
+                                System.out.println("O percentual não pode ser negativo!");
+                            } else {
+                                System.out.println("Digite um valor numérico válido!");
+                                scanner.nextLine();
+                            }
+                        }
+
+                        c.setPercentualComissao(novoPercentual);
+                        System.out.println("Percentual de comissão atualizado!");
+
+                    } else {
+                        System.out.println("Opção indisponível para este colaborador!");
+                    }
+                }
+
+                case 6 -> {
+                    if (colaboradorEncontrado instanceof ColaboradorProducao p) {
+
+                        double novoValorPorPeca;
+
+                        while (true) {
+                            System.out.print("Digite o novo valor por peça: ");
+
+                            if (scanner.hasNextDouble()) {
+                                novoValorPorPeca = scanner.nextDouble();
+                                scanner.nextLine();
+
+                                if (novoValorPorPeca >= 0) {
+                                    break;
+                                }
+
+                                System.out.println("O valor por peça não pode ser negativo!");
+                            } else {
+                                System.out.println("Digite um valor numérico válido!");
+                                scanner.nextLine();
+                            }
+                        }
+
+                        p.setValorPorPeca(novoValorPorPeca);
+                        System.out.println("Valor por peça atualizado!");
+
+                    } else {
+                        System.out.println("Opção indisponível para este colaborador!");
+                    }
+                }
+
+                case 7 -> {
+                    if (colaboradorEncontrado instanceof ColaboradorProducao p) {
+
+                        int novaQuantidade;
+
+                        while (true) {
+                            System.out.print("Digite a nova quantidade de peças: ");
+
+                            if (scanner.hasNextInt()) {
+                                novaQuantidade = scanner.nextInt();
+                                scanner.nextLine();
+
+                                if (novaQuantidade >= 0) {
+                                    break;
+                                }
+
+                                System.out.println("A quantidade não pode ser negativa!");
+                            } else {
+                                System.out.println("Digite uma quantidade válida!");
+                                scanner.nextLine();
+                            }
+                        }
+
+                        p.setQuantidadePecas(novaQuantidade);
+                        System.out.println("Quantidade de peças atualizada!");
+
+                    } else {
+                        System.out.println("Opção indisponível para este colaborador!");
+                    }
+                }
+
+                default -> System.out.println("Opção inválida!");
+            }
+
+            System.out.println("\nDados atuais do colaborador:");
+            colaboradorEncontrado.exibirDados();
         }
     }
 }
