@@ -290,12 +290,6 @@ public class MainTest {
     void naoDeveAceitarVendasNegativas() {
 
         // Simula os dados digitados pelo usuário:
-        // Matrícula: 1007
-        // Nome: João Silva
-        // Salário base: 2000
-        // Vendas: -100 (inválido)
-        // Vendas: 500 (válido)
-        // Percentual de comissão: 5
         String entrada = "1007\nAna Souza\n2000\n-100\n500\n5\n";
 
         InputStream entradaOriginal = System.in;
@@ -357,12 +351,6 @@ public class MainTest {
     void naoDeveAceitarPercentualComissaoNegativo() {
 
         // Simula os dados digitados pelo usuário:
-        // Matrícula: 1008
-        // Nome: Pedro Santos
-        // Salário base: 2000
-        // Vendas: 5000
-        // Percentual de comissão: -5 (inválido)
-        // Percentual de comissão: 5 (válido)
         String entrada = "1008\nAna Souza\n2000\n5000\n-5\n5\n";
 
         InputStream entradaOriginal = System.in;
@@ -412,6 +400,67 @@ public class MainTest {
 
             // Verifica o valor das vendas
             assertEquals(5000.00, comissionado.getValorVendas(), 0.01);
+
+        } finally {
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+            Locale.setDefault(localeOriginal);
+        }
+    }
+    @Test
+    void naoDeveAceitarQuantidadeProduzidaNegativa() {
+
+        // Simula os dados digitados pelo usuário:
+        String entrada = "1009\nAna Souza\n1800\n-1\n200\n2.50\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+        Locale localeOriginal = Locale.getDefault();
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            Locale.setDefault(Locale.US);
+
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            System.setOut(new PrintStream(saida));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador por produção
+            Main.CadastraColaborador(colaboradores, 3);
+
+            // Verifica se o colaborador foi cadastrado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica se o colaborador é por produção
+            assertInstanceOf(ColaboradorProducao.class, cadastrado);
+
+            ColaboradorProducao producao =
+                    (ColaboradorProducao) cadastrado;
+
+            // Verifica se a mensagem de erro sobre a quantidade foi exibida
+            assertTrue(saida.toString().contains("Entrada invalida. Por favor, digite um numero inteiro nao negativo para a quantidade de pecas produzidas."));
+
+            // Verifica se a quantidade negativa foi recusada
+            // e a quantidade válida foi aceita
+            assertEquals(200, producao.getQuantidadePecas());
+
+            // Verifica os demais dados do colaborador
+            assertEquals(1009, cadastrado.getMatricula());
+            assertEquals("Ana Souza", cadastrado.getNome());
+            assertEquals(1800.00, cadastrado.getSalarioBase(), 0.01);
+
+            // Verifica o valor recebido por peça
+            assertEquals(2.50, producao.getValorPorPeca(), 0.01);
 
         } finally {
             // Restaura as configurações originais
