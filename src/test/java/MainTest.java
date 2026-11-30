@@ -530,5 +530,35 @@ public class MainTest {
             Locale.setDefault(localeOriginal);
         }
     }
+    @Test
+    void naoDeveAceitarLetrasNaMatricula() {
+
+        // Primeiro digita letras e depois cancela o cadastro
+        String entrada = "abc\n0\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream(entrada.getBytes()));
+            System.setOut(new PrintStream(saida));
+
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            Main.CadastraColaborador(colaboradores, 1);
+
+            // Verifica se nenhum colaborador foi cadastrado
+            assertEquals(0, colaboradores.size());
+
+            // Verifica se o programa apresentou uma mensagem de erro
+            assertTrue(saida.toString().contains("Entrada inválida, digite apenas números inteiros!"));
+
+        } finally {
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+        }
+    }
 }
 
