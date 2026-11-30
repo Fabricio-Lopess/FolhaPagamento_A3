@@ -46,7 +46,7 @@ public class ColaboradorProducao extends colaborador {
     public void exibirDados() {
         super.exibirDados();
         System.out.println("Valor da Peca: R$ " + valorPorPeca);
-        System.out.println("Quantidade de Pecas: R$ " + quantidadePecas);
+        System.out.println("Quantidade de Pecas: " + quantidadePecas);
         System.out.println("Produtividade: R$ " + calcularProdutividade());
     }
 }

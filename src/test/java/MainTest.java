@@ -1,12 +1,13 @@
-import org.example.ColaboradorComissionado;
-import org.example.ColaboradorProducao;
-import org.example.Main;
-import org.example.colaborador;
+import org.example.*;
+import org.example.connection.DataBaseConnection;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -48,6 +49,16 @@ public class MainTest {
         } finally {
             // Restaura a entrada original
             System.setIn(entradaOriginal);
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
 
@@ -95,6 +106,17 @@ public class MainTest {
         } finally {
             // Restaura a entrada original
             System.setIn(entradaOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE nome = 'Bruno Lima' AND matricula = 1002;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
 
@@ -142,6 +164,17 @@ public class MainTest {
         } finally {
             // Restaura a entrada original
             System.setIn(entradaOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE nome = 'Carla Dias' AND matricula = 1003;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -191,6 +224,17 @@ public class MainTest {
             // Restaura a entrada e saída originais
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1004;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -243,6 +287,17 @@ public class MainTest {
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
             Locale.setDefault(localeOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1005;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -284,6 +339,17 @@ public class MainTest {
             // Restaura as configurações originais
             System.setIn(entradaOriginal);
             Locale.setDefault(localeOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1006;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -345,6 +411,17 @@ public class MainTest {
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
             Locale.setDefault(localeOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE nome = 'Ana Souza' AND matricula = 1007;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -406,6 +483,17 @@ public class MainTest {
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
             Locale.setDefault(localeOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE nome = 'Ana Souza' AND matricula = 1008;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -467,6 +555,17 @@ public class MainTest {
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
             Locale.setDefault(localeOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1009;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -528,6 +627,17 @@ public class MainTest {
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
             Locale.setDefault(localeOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE nome = 'Ana Souza' AND matricula = 1010;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     @Test
@@ -618,6 +728,137 @@ public class MainTest {
             // Restaura as configurações originais
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
+        }
+    }
+    @Test
+    void deveListarOsTresTiposDeColaboradores() {
+
+        // Salva as configurações originais
+        PrintStream saidaOriginal = System.out;
+        Locale localeOriginal = Locale.getDefault();
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            Locale.setDefault(Locale.US);
+            System.setOut(new PrintStream(saida));
+
+            // Cria a lista de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Cadastra um colaborador padrão
+            colaboradores.add(
+                    new ColaboradorPadrao(
+                            1001,
+                            "Ana Souza",
+                            3000.00
+                    )
+            );
+
+            // Cadastra um colaborador comissionado
+            colaboradores.add(
+                    new ColaboradorComissionado(
+                            1002,
+                            "Bruno Lima",
+                            2000.00,
+                            10000.00,
+                            5.00
+                    )
+            );
+
+            // Cadastra um colaborador por produção
+            colaboradores.add(
+                    new ColaboradorProducao(
+                            1003,
+                            "Carla Dias",
+                            1800.00,
+                            200,
+                            2.50
+                    )
+            );
+
+            // Executa o método de listagem
+            Main.listarColaboradores(colaboradores);
+
+            // Captura tudo que foi exibido no console
+            String resultado = saida.toString();
+
+            // Verifica se os três colaboradores estão na lista
+            assertEquals(3, colaboradores.size());
+
+            // Verifica os dados do colaborador padrão
+            assertTrue(resultado.contains("1001"));
+            assertTrue(resultado.contains("Ana Souza"));
+            assertTrue(resultado.contains("3000.0"));
+
+            // Verifica os dados do colaborador comissionado
+            assertTrue(resultado.contains("1002"));
+            assertTrue(resultado.contains("Bruno Lima"));
+            assertTrue(resultado.contains("2000.0"));
+
+            // Verifica os adicionais do comissionado
+            assertTrue(resultado.contains("Valor das Vendas"));
+            assertTrue(resultado.contains("10000.0"));
+            assertTrue(resultado.contains("Percentual de Comissão"));
+            assertTrue(resultado.contains("5.0"));
+            assertTrue(resultado.contains("Comissão"));
+
+            // Verifica os dados do colaborador por produção
+            assertTrue(resultado.contains("1003"));
+            assertTrue(resultado.contains("Carla Dias"));
+            assertTrue(resultado.contains("1800.0"));
+
+            // Verifica os adicionais do colaborador por produção
+            assertTrue(resultado.contains("Valor da Peca"));
+            assertTrue(resultado.contains("Quantidade de Pecas"));
+            assertTrue(resultado.contains("Produtividade"));
+
+            // Verifica se os salários finais foram exibidos
+            assertTrue(resultado.contains("Salário Final"));
+
+            // Verifica se a listagem foi apresentada
+            assertTrue(resultado.contains("Lista de Colaboradores:"));
+
+        } finally {
+            // Restaura as configurações originais
+            System.setOut(saidaOriginal);
+            Locale.setDefault(localeOriginal);
+
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado" +
+                        " WHERE nome = 'Bruno Lima' AND matricula = 1002;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao" +
+                        " WHERE nome = 'Carla Dias' AND matricula = 1003;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
         }
     }
 }

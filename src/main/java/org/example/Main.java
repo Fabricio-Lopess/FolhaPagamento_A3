@@ -346,7 +346,7 @@ public class Main {
         System.out.println("Total de salarios: R$ " + totalSalarios);
     }
 
-    private static void listarColaboradores(List<colaborador> colaboradores) {
+    public static void listarColaboradores(List<colaborador> colaboradores) {
         System.out.println("Lista de Colaboradores:");
         for (colaborador c : colaboradores) {
             c.exibirDados();
