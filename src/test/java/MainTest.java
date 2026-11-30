@@ -469,5 +469,66 @@ public class MainTest {
             Locale.setDefault(localeOriginal);
         }
     }
+    @Test
+    void naoDeveAceitarValorPorPecaNegativo() {
+
+        // Simula os dados digitados pelo usuário:
+        String entrada = "1010\nAna Souza\n1800\n200\n-2.50\n2.50\n";
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+        Locale localeOriginal = Locale.getDefault();
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            Locale.setDefault(Locale.US);
+
+            System.setIn(new ByteArrayInputStream(
+                    entrada.getBytes()
+            ));
+
+            System.setOut(new PrintStream(saida));
+
+            // Cria uma lista vazia de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Executa o cadastro de colaborador por produção
+            Main.CadastraColaborador(colaboradores, 3);
+
+            // Verifica se o colaborador foi cadastrado
+            assertEquals(1, colaboradores.size());
+
+            // Recupera o colaborador cadastrado
+            colaborador cadastrado = colaboradores.get(0);
+
+            // Verifica se o colaborador é por produção
+            assertInstanceOf(ColaboradorProducao.class, cadastrado);
+
+            ColaboradorProducao producao =
+                    (ColaboradorProducao) cadastrado;
+
+            // Verifica se a mensagem de erro sobre o valor por unidade foi exibida
+            assertTrue(saida.toString().contains("Entrada invalida. Por favor, digite um numero nao negativo para o valor por peca."));
+
+            // Verifica se o valor negativo foi recusado
+            // e o valor válido foi aceito
+            assertEquals(2.50, producao.getValorPorPeca(), 0.01);
+
+            // Verifica os demais dados do colaborador
+            assertEquals(1010, cadastrado.getMatricula());
+            assertEquals("Ana Souza", cadastrado.getNome());
+            assertEquals(1800.00, cadastrado.getSalarioBase(), 0.01);
+
+            // Verifica a quantidade produzida
+            assertEquals(200, producao.getQuantidadePecas());
+
+        } finally {
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+            Locale.setDefault(localeOriginal);
+        }
+    }
 }
 
