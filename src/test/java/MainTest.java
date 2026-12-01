@@ -1319,5 +1319,81 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+    @Test
+    void deveCadastrarDS01EManterDadosAposReiniciarPrograma() {
+
+        InputStream entradaOriginal = System.in;
+
+        try {
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Cadastra Ana - Colaborador Padrão
+            String dadosAna = "1001\nAna Souza\n3000\n";
+            System.setIn(new ByteArrayInputStream(dadosAna.getBytes()));
+            CadastraColaborador(colaboradores, 1);
+
+            // Cadastra Bruno - Colaborador Comissionado
+            String dadosBruno = "1002\nBruno Lima\n2000\n10000\n5\n";
+            System.setIn(new ByteArrayInputStream(dadosBruno.getBytes()));
+            CadastraColaborador(colaboradores, 2);
+
+            // Cadastra Carla - Colaborador por Produção
+            String dadosCarla = "1003\nCarla Dias\n1800\n200\n2,50\n";
+            System.setIn(new ByteArrayInputStream(dadosCarla.getBytes()));
+            CadastraColaborador(colaboradores, 3);
+
+            // Verifica se os três colaboradores foram cadastrados
+            assertEquals(3, colaboradores.size());
+
+            // Simula o encerramento do programa, perdendo os dados da memória
+            colaboradores.clear();
+
+            assertTrue(colaboradores.isEmpty());
+
+            // Simula a abertura do programa novamente
+            List<colaborador> novaLista = new ArrayList<>();
+
+            carregarColaboradores(novaLista);
+
+            // Verifica se os dados foram recuperados do banco
+            assertEquals(3, novaLista.size());
+
+            // Continua com as verificações dos dados recuperados...
+
+        } finally {
+            System.setIn(entradaOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE nome = 'Bruno Lima' AND matricula = 1002;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE nome = 'Carla Dias' AND matricula = 1003;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
 }
 
