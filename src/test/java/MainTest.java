@@ -1168,5 +1168,90 @@ public class MainTest {
             }
         }
     }
+    @Test
+    void deveGerarFolhaIndividualSomenteDaCarla() {
+
+        // Salva as configurações originais
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Cadastra os três colaboradores
+            colaboradores.add(new ColaboradorPadrao(
+                    1001, "Ana Souza", 3000.00
+            ));
+
+            colaboradores.add(new ColaboradorComissionado(
+                    1002, "Bruno Lima", 2000.00, 10000.00, 5.00
+            ));
+
+            colaboradores.add(new ColaboradorProducao(
+                    1003, "Carla Dias", 1800.00, 200, 2.50
+            ));
+
+            // Informa opção 1 (folha individual) e matrícula 1003
+            String dados = "1\n1003\n";
+
+            System.setIn(new ByteArrayInputStream(dados.getBytes()));
+            System.setOut(new PrintStream(saida));
+
+            // Gera a folha de pagamento
+            gerarFolhaPagamento(colaboradores);
+
+            String resultado = saida.toString();
+
+            // Verifica os dados da Carla
+            assertTrue(resultado.contains("Matricula: 1003"));
+            assertTrue(resultado.contains("Nome: Carla Dias"));
+            assertTrue(resultado.contains("Salario base: R$ 1800.0"));
+            assertTrue(resultado.contains("Quantidade de pecas: 200"));
+            assertTrue(resultado.contains("Valor por peca: R$ 2.5"));
+            assertTrue(resultado.contains("Adicional por producao: R$ 500.0"));
+            assertTrue(resultado.contains("Salario total: R$ 2300.0"));
+
+            // Verifica se os outros colaboradores não aparecem
+            assertFalse(resultado.contains("Ana Souza"));
+            assertFalse(resultado.contains("Bruno Lima"));
+
+        } finally {
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE nome = 'Bruno Lima' AND matricula = 1002;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE nome = 'Carla Dias' AND matricula = 1003;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
 }
 
