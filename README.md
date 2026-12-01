@@ -280,7 +280,7 @@ Também é necessário criar as três tabelas descritas na seção de banco de d
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/Fabricio-Lopess/FolhaPagamento_A3
 ```
 
 Entre na pasta do projeto:
