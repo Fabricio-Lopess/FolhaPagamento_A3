@@ -15,56 +15,7 @@ public class Main {
         // Cria uma lista para armazenar todos os colaboradores
         java.util.List<colaborador> colaboradores = new java.util.ArrayList<>();
 
-
-        // Adiciona todos colaboradores já cadastrados no banco de dados para sua classe e lista
-        try {
-            Connection connection = DataBaseConnection.getInstace().connection();
-            PreparedStatement selectColaborador = connection.prepareStatement("SELECT * FROM colaborador");
-            ResultSet resultSet = selectColaborador.executeQuery();
-            while (resultSet.next()){
-                int matricula = resultSet.getInt("matricula");
-                double salarioBase = resultSet.getDouble("salarioBase");
-                String nome = resultSet.getString("nome");
-                colaboradores.add(new colaborador(matricula, nome, salarioBase));
-            }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
-
-            // Adiciona todos colaboradores comissionados já cadastrados no banco de dados para sua classe e lista
-        try {
-            Connection connection = DataBaseConnection.getInstace().connection();
-            PreparedStatement selectColaboradorComissionado = connection.prepareStatement("SELECT * FROM colaborador_comissionado");
-            ResultSet resultSet = selectColaboradorComissionado.executeQuery();
-            while (resultSet.next()){
-                int matricula = resultSet.getInt("matricula");
-                double salarioBase = resultSet.getDouble("salarioBase");
-                String nome = resultSet.getString("nome");
-                double percentualComissao = resultSet.getDouble("percentual_comissao");
-                double valorVendas = resultSet.getDouble("valor_vendas");
-                colaboradores.add(new ColaboradorComissionado(matricula, nome, salarioBase, valorVendas, percentualComissao));
-            }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
-
-            // Adiciona todos colaboradores produtivos já cadastrados no banco de dados para sua classe e lista
-        try {
-            Connection connection = DataBaseConnection.getInstace().connection();
-            PreparedStatement selectColaboradorProducao = connection.prepareStatement("SELECT * FROM colaborador_producao");
-            ResultSet resultSet = selectColaboradorProducao.executeQuery();
-            while (resultSet.next()){
-                int matricula = resultSet.getInt("matricula");
-                double salarioBase = resultSet.getDouble("salarioBase");
-                String nome = resultSet.getString("nome");
-                double valorPorPeca = resultSet.getDouble("valor_por_peca");
-                int quantidadePecas = resultSet.getInt("quantidade_pecas");
-                colaboradores.add(new ColaboradorProducao(matricula, nome, salarioBase, quantidadePecas, valorPorPeca));
-            }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
-
+        carregarColaboradores(colaboradores);
 
         int opcao = menu();
 
@@ -83,6 +34,87 @@ public class Main {
                 default -> System.out.println("Opcao invalida.");
             }
             opcao = menu(); // Solicita a próxima opção
+        }
+    }
+    public static void carregarColaboradores(List<colaborador> colaboradores) {
+
+        // Carrega colaboradores padrão
+        try {
+            Connection connection = DataBaseConnection.getInstace().connection();
+
+            PreparedStatement selectColaborador =
+                    connection.prepareStatement("SELECT * FROM colaborador");
+
+            ResultSet resultSet = selectColaborador.executeQuery();
+
+            while (resultSet.next()) {
+                int matricula = resultSet.getInt("matricula");
+                double salarioBase = resultSet.getDouble("salarioBase");
+                String nome = resultSet.getString("nome");
+
+                colaboradores.add(
+                        new colaborador(matricula, nome, salarioBase)
+                );
+            }
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+
+        // Carrega colaboradores comissionados
+        try {
+            Connection connection = DataBaseConnection.getInstace().connection();
+
+            PreparedStatement selectColaboradorComissionado =
+                    connection.prepareStatement("SELECT * FROM colaborador_comissionado");
+
+            ResultSet resultSet = selectColaboradorComissionado.executeQuery();
+
+            while (resultSet.next()) {
+                int matricula = resultSet.getInt("matricula");
+                double salarioBase = resultSet.getDouble("salarioBase");
+                String nome = resultSet.getString("nome");
+                double percentualComissao = resultSet.getDouble("percentual_comissao");
+                double valorVendas = resultSet.getDouble("valor_vendas");
+
+                colaboradores.add(
+                        new ColaboradorComissionado(
+                                matricula, nome, salarioBase,
+                                valorVendas, percentualComissao
+                        )
+                );
+            }
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+
+        // Carrega colaboradores de produção
+        try {
+            Connection connection = DataBaseConnection.getInstace().connection();
+
+            PreparedStatement selectColaboradorProducao =
+                    connection.prepareStatement("SELECT * FROM colaborador_producao");
+
+            ResultSet resultSet = selectColaboradorProducao.executeQuery();
+
+            while (resultSet.next()) {
+                int matricula = resultSet.getInt("matricula");
+                double salarioBase = resultSet.getDouble("salarioBase");
+                String nome = resultSet.getString("nome");
+                double valorPorPeca = resultSet.getDouble("valor_por_peca");
+                int quantidadePecas = resultSet.getInt("quantidade_pecas");
+
+                colaboradores.add(
+                        new ColaboradorProducao(
+                                matricula, nome, salarioBase,
+                                quantidadePecas, valorPorPeca
+                        )
+                );
+            }
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
         }
     }
 
