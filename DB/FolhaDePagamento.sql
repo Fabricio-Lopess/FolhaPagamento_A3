@@ -51,5 +51,3 @@ CREATE TABLE public.colaborador (
 
 
 ALTER SEQUENCE public.colaborador_colaborador_id_seq OWNED BY public.colaborador.colaborador_id;
-
-ALTER USER postgres WITH PASSWORD '123';
