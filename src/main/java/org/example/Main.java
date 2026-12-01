@@ -395,7 +395,7 @@ public class Main {
         int escolhaPagamento;
         int matricula;
 
-        System.out.printf("Geração de folha de pagamento");
+        System.out.println("Geração de folha de pagamento");
         System.out.println("\n1 - Folha de pagamento individual\n2 - Folha de pagamento geral");
         escolhaPagamento = scanner.nextInt();
 
