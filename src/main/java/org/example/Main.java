@@ -335,7 +335,7 @@ public class Main {
         System.out.println("Total de salarios: R$ " + totalSalarios);
     }
 
-    private static void gerarFolhaPagamento(List<colaborador> colaboradores) {
+    public static void gerarFolhaPagamento(List<colaborador> colaboradores) {
         System.out.println("Folha de Pagamento:");
 
         double totalSalarios = 0.0;

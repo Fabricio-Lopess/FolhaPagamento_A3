@@ -1081,5 +1081,92 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+    @Test
+    void deveGerarFolhaPagamentoDosTresColaboradores() {
+
+        // Salva a saída original do console
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Cadastra os três colaboradores
+            colaboradores.add(new ColaboradorPadrao(
+                    1001, "Ana Souza", 3000.00
+            ));
+
+            colaboradores.add(new ColaboradorComissionado(
+                    1002, "Bruno Lima", 2000.00, 10000.00, 5.00
+            ));
+
+            colaboradores.add(new ColaboradorProducao(
+                    1003, "Carla Dias", 1800.00, 200, 2.50
+            ));
+
+            // Captura a saída do console
+            System.setOut(new PrintStream(saida));
+
+            // Gera a folha de pagamento
+            gerarFolhaPagamento(colaboradores);
+
+            String resultado = saida.toString();
+
+            // Verifica o título da folha
+            assertTrue(resultado.contains("Folha de Pagamento:"));
+
+            // Verifica os dados da Ana
+            assertTrue(resultado.contains("Matricula: 1001"));
+            assertTrue(resultado.contains("Nome: Ana Souza"));
+            assertTrue(resultado.contains("Salario Final: R$ 3000.0"));
+
+            // Verifica os dados do Bruno
+            assertTrue(resultado.contains("Matricula: 1002"));
+            assertTrue(resultado.contains("Nome: Bruno Lima"));
+            assertTrue(resultado.contains("Salario Final: R$ 2500.0"));
+
+            // Verifica os dados da Carla
+            assertTrue(resultado.contains("Matricula: 1003"));
+            assertTrue(resultado.contains("Nome: Carla Dias"));
+            assertTrue(resultado.contains("Salario Final: R$ 2300.0"));
+
+            // Verifica o total da folha de pagamento
+            assertTrue(resultado.contains("Total de salarios: R$ 7800.0"));
+
+        } finally {
+            System.setOut(saidaOriginal);
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE nome = 'Bruno Lima' AND matricula = 1002;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE nome = 'Carla Dias' AND matricula = 1003;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
 }
 
