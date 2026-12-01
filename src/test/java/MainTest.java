@@ -1170,7 +1170,6 @@ public class MainTest {
     }
     @Test
     void deveGerarFolhaIndividualSomenteDaCarla() {
-
         // Salva as configurações originais
         InputStream entradaOriginal = System.in;
         PrintStream saidaOriginal = System.out;
