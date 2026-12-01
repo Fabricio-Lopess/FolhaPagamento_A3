@@ -325,14 +325,36 @@ public class Main {
     }
 
     private static void exibirResumoFolhaPagamento(List<colaborador> colaboradores) {
-        System.out.println("Resumo da Folha de Pagamento");
 
+        System.out.println("========== RESUMO DA FOLHA DE PAGAMENTO ==========");
+
+        double totalPadrao = 0.0;
+        double totalComissionado = 0.0;
+        double totalProducao = 0.0;
         double totalSalarios = 0.0;
 
         for (colaborador c : colaboradores) {
+
+            if (c instanceof ColaboradorPadrao) {
+                totalPadrao += c.calcularSalarioFinal();
+
+            } else if (c instanceof ColaboradorComissionado) {
+                totalComissionado += c.calcularSalarioFinal();
+
+            } else if (c instanceof ColaboradorProducao) {
+                totalProducao += c.calcularSalarioFinal();
+            }
+
             totalSalarios += c.calcularSalarioFinal();
         }
-        System.out.println("Total de salarios: R$ " + totalSalarios);
+
+        System.out.println("---------------------------------------");
+        System.out.println("Total de colaboradores padrão: R$ " + totalPadrao);
+        System.out.println("Total de colaboradores comissionados: R$ " + totalComissionado);
+        System.out.println("Total de colaboradores por produção: R$ " + totalProducao);
+        System.out.println("---------------------------------------");
+        System.out.println("Total geral de salários: R$ " + totalSalarios);
+        System.out.println("=================================================");
     }
 
     public static void gerarFolhaPagamento(List<colaborador> colaboradores) {
