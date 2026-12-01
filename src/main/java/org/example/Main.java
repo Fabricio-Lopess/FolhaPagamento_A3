@@ -405,6 +405,7 @@ public class Main {
             System.out.println("1 - Editar matrícula");
             System.out.println("2 - Editar nome");
             System.out.println("3 - Editar salário base");
+            System.out.println("8 - Excluir colaborador");
 
             if (colaboradorEncontrado instanceof ColaboradorComissionado) {
                 System.out.println("4 - Editar valor das vendas");
@@ -831,6 +832,52 @@ public class Main {
 
                     } else {
                         System.out.println("Opção indisponível para este colaborador!");
+                    }
+                }
+                case 8 -> {
+                    colaboradores.remove(colaboradorEncontrado);
+
+                    if (colaboradorEncontrado instanceof ColaboradorComissionado){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("DELETE FROM public.colaborador_comissionado WHERE matricula = ?"
+                            );
+
+                            updateColaborador.setInt(1, matriculaBusca);
+
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    }else if (colaboradorEncontrado instanceof ColaboradorProducao){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE matricula = ?"
+                            );
+
+                            updateColaborador.setInt(1, matriculaBusca);
+
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    } else {
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE matricula = ?"
+                            );
+
+                            updateColaborador.setInt(1, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
                     }
                 }
 
