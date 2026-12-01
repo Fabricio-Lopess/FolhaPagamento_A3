@@ -32,7 +32,7 @@ public class MainTest {
             ));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
             CadastraColaborador(colaboradores, 1);
@@ -41,7 +41,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1001, cadastrado.getMatricula());
@@ -78,7 +78,7 @@ public class MainTest {
             ));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador comissionado
             CadastraColaborador(colaboradores, 2);
@@ -87,7 +87,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1002, cadastrado.getMatricula());
@@ -136,7 +136,7 @@ public class MainTest {
             ));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador por produção
             CadastraColaborador(colaboradores, 3);
@@ -145,7 +145,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1003, cadastrado.getMatricula());
@@ -200,7 +200,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
             CadastraColaborador(colaboradores, 1);
@@ -209,7 +209,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o nome vazio foi recusado
             assertTrue(saida.toString().contains(
@@ -263,7 +263,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
             CadastraColaborador(colaboradores, 1);
@@ -272,7 +272,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se a mensagem de salário inválido foi apresentada
             assertTrue(saida.toString().contains(
@@ -322,7 +322,7 @@ public class MainTest {
             ));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
             CadastraColaborador(colaboradores, 1);
@@ -331,7 +331,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1006, cadastrado.getMatricula());
@@ -380,7 +380,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador comissionado
             CadastraColaborador(colaboradores, 2);
@@ -389,7 +389,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é comissionado
             assertInstanceOf(ColaboradorComissionado.class, cadastrado);
@@ -453,7 +453,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador comissionado
             CadastraColaborador(colaboradores, 2);
@@ -462,7 +462,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é comissionado
             assertInstanceOf(ColaboradorComissionado.class, cadastrado);
@@ -526,7 +526,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador por produção
             CadastraColaborador(colaboradores, 3);
@@ -535,7 +535,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é por produção
             assertInstanceOf(ColaboradorProducao.class, cadastrado);
@@ -599,7 +599,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria uma lista vazia de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador por produção
             CadastraColaborador(colaboradores, 3);
@@ -608,7 +608,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.getFirst();
+            Colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é por produção
             assertInstanceOf(ColaboradorProducao.class, cadastrado);
@@ -665,7 +665,7 @@ public class MainTest {
             System.setIn(new ByteArrayInputStream(entrada.getBytes()));
             System.setOut(new PrintStream(saida));
 
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             CadastraColaborador(colaboradores, 1);
 
@@ -696,7 +696,7 @@ public class MainTest {
             System.setIn(new ByteArrayInputStream(entrada.getBytes()));
             System.setOut(new PrintStream(saida));
 
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             CadastraColaborador(colaboradores, 1);
 
@@ -757,7 +757,7 @@ public class MainTest {
             System.setOut(new PrintStream(saida));
 
             // Cria a lista de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Cadastra um colaborador padrão
             colaboradores.add(
@@ -887,7 +887,7 @@ public class MainTest {
         try {
 
             // Cria a lista de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             System.setOut(new PrintStream(saida));
 
@@ -920,7 +920,7 @@ public class MainTest {
             editarColaborador(colaboradores);
 
             // Verifica o resultado da edição
-            colaborador ana = colaboradores.get(0);
+            Colaborador ana = colaboradores.get(0);
 
             // Exibe o resultado para diagnóstico
             System.err.println("Salário após edição: " +
@@ -968,7 +968,7 @@ public class MainTest {
         try {
 
             // Cria a lista de colaboradores
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             System.setOut(new PrintStream(saida));
 
@@ -1035,7 +1035,7 @@ public class MainTest {
         ByteArrayOutputStream saida = new ByteArrayOutputStream();
 
         try {
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             colaboradores.add(new ColaboradorPadrao(1001, "Ana Souza", 3000));
 
@@ -1070,7 +1070,7 @@ public class MainTest {
         ByteArrayOutputStream saida = new ByteArrayOutputStream();
 
         try {
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             colaboradores.add(new ColaboradorPadrao(1001, "Ana Souza", 3000));
 
@@ -1105,7 +1105,7 @@ public class MainTest {
         ByteArrayOutputStream saida = new ByteArrayOutputStream();
 
         try {
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             colaboradores.add(new ColaboradorPadrao(
                     1001, "Ana Souza", 3000.00
@@ -1153,7 +1153,7 @@ public class MainTest {
         ByteArrayOutputStream saida = new ByteArrayOutputStream();
 
         try {
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Cadastra os três colaboradores
             colaboradores.add(new ColaboradorPadrao(
@@ -1238,7 +1238,7 @@ public class MainTest {
         ByteArrayOutputStream saida = new ByteArrayOutputStream();
 
         try {
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Cadastra os três colaboradores do DS-01
             colaboradores.add(new ColaboradorPadrao(
@@ -1285,7 +1285,7 @@ public class MainTest {
         InputStream entradaOriginal = System.in;
 
         try {
-            List<colaborador> colaboradores = new ArrayList<>();
+            List<Colaborador> colaboradores = new ArrayList<>();
 
             // Cadastra Ana - Colaborador Padrão
             String dadosAna = "1001\nAna Souza\n3000\n";
@@ -1311,7 +1311,7 @@ public class MainTest {
             assertTrue(colaboradores.isEmpty());
 
             // Simula a abertura do programa novamente
-            List<colaborador> novaLista = new ArrayList<>();
+            List<Colaborador> novaLista = new ArrayList<>();
 
             carregarColaboradores(novaLista);
 

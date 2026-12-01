@@ -13,7 +13,7 @@ public class Main {
     static void main(String[] args) {
 
         // Cria uma lista para armazenar todos os colaboradores
-        java.util.List<colaborador> colaboradores = new java.util.ArrayList<>();
+        java.util.List<Colaborador> colaboradores = new java.util.ArrayList<>();
 
         carregarColaboradores(colaboradores);
 
@@ -36,7 +36,7 @@ public class Main {
             opcao = menu(); // Solicita a próxima opção
         }
     }
-    public static void carregarColaboradores(List<colaborador> colaboradores) {
+    public static void carregarColaboradores(List<Colaborador> colaboradores) {
 
         // Carrega colaboradores padrão
         try {
@@ -53,7 +53,7 @@ public class Main {
                 String nome = resultSet.getString("nome");
 
                 colaboradores.add(
-                        new colaborador(matricula, nome, salarioBase)
+                        new Colaborador(matricula, nome, salarioBase)
                 );
             }
 
@@ -152,7 +152,7 @@ public class Main {
         return opcao;
     }
 
-    public static void CadastraColaborador(List<colaborador> colaboradores, int opcao) {
+    public static void CadastraColaborador(List<Colaborador> colaboradores, int opcao) {
         Scanner scanner = new Scanner(System.in);
         int matricula;
         String nome;
@@ -175,7 +175,7 @@ public class Main {
                         return;
                     }
                     // Verifica se a matrícula já existe
-                    for (colaborador colaborador : colaboradores) {
+                    for (Colaborador colaborador : colaboradores) {
                         if (colaborador.getMatricula() == matricula) {
                             System.out.println("Matrícula já cadastrada! Digite outra.");
                             return;
@@ -356,7 +356,7 @@ public class Main {
         }
     }
 
-    public static void exibirResumoFolhaPagamento(List<colaborador> colaboradores) {
+    public static void exibirResumoFolhaPagamento(List<Colaborador> colaboradores) {
 
         System.out.println("========== RESUMO DA FOLHA DE PAGAMENTO ==========");
 
@@ -365,7 +365,7 @@ public class Main {
         double totalProducao = 0.0;
         double totalSalarios = 0.0;
 
-        for (colaborador c : colaboradores) {
+        for (Colaborador c : colaboradores) {
 
             if (c instanceof ColaboradorPadrao) {
                 totalPadrao += c.calcularSalarioFinal();
@@ -389,7 +389,7 @@ public class Main {
         System.out.println("=================================================");
     }
 
-    public static void gerarFolhaPagamento(List<colaborador> colaboradores) {
+    public static void gerarFolhaPagamento(List<Colaborador> colaboradores) {
 
         Scanner scanner = new Scanner(System.in);
         int escolhaPagamento;
@@ -421,10 +421,10 @@ public class Main {
                     return;
                 }
 
-                colaborador colaboradorEncontrado = null;
+                Colaborador colaboradorEncontrado = null;
 
                 // Procura o colaborador pela matrícula
-                for (colaborador c : colaboradores) {
+                for (Colaborador c : colaboradores) {
                     if (c.getMatricula() == matricula) {
                         colaboradorEncontrado = c;
                         break;
@@ -478,7 +478,7 @@ public class Main {
             case 2 -> {
                 double totalSalarios = 0.0;
 
-                for (colaborador c : colaboradores) {
+                for (Colaborador c : colaboradores) {
                     System.out.println("Matricula: " + c.getMatricula() + ", Nome: " + c.getNome() + ", Salario Final: R$ " + c.calcularSalarioFinal());
                     totalSalarios += c.calcularSalarioFinal();
                 }
@@ -488,14 +488,14 @@ public class Main {
         }
     }
 
-    public static void listarColaboradores(List<colaborador> colaboradores) {
+    public static void listarColaboradores(List<Colaborador> colaboradores) {
         System.out.println("Lista de Colaboradores:");
-        for (colaborador c : colaboradores) {
+        for (Colaborador c : colaboradores) {
             c.exibirDados();
             System.out.println("------------------------");
         }
     }
-    public static void editarColaborador(List<colaborador> colaboradores) {
+    public static void editarColaborador(List<Colaborador> colaboradores) {
 
         Scanner scanner = new Scanner(System.in);
 
@@ -518,9 +518,9 @@ public class Main {
         }
 
         // Procura o colaborador pela matrícula
-        colaborador colaboradorEncontrado = null;
+        Colaborador colaboradorEncontrado = null;
 
-        for (colaborador c : colaboradores) {
+        for (Colaborador c : colaboradores) {
             if (c.getMatricula() == matriculaBusca) {
                 colaboradorEncontrado = c;
                 break;
@@ -598,7 +598,7 @@ public class Main {
 
                         boolean existe = false;
 
-                        for (colaborador c : colaboradores) {
+                        for (Colaborador c : colaboradores) {
                             if (c.getMatricula() == novaMatricula
                                     && c != colaboradorEncontrado) {
                                 existe = true;

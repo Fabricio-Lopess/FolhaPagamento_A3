@@ -1,6 +1,6 @@
 package org.example;
 
-public class ColaboradorProducao extends colaborador {
+public class ColaboradorProducao extends Colaborador {
     private int quantidadePecas;
     private double valorPorPeca;
 

@@ -1,6 +1,6 @@
 package org.example;
 
-public class ColaboradorComissionado extends colaborador {
+public class ColaboradorComissionado extends Colaborador {
 
     private double valorVendas;
     private double percentualComissao;

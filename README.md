@@ -171,7 +171,7 @@ Durante o desenvolvimento foram utilizados conceitos fundamentais da programaç�
 
 **Programação Orientada a Objetos (POO):** organização do sistema em classes e objetos, representando os colaboradores e suas características.
 
-**Herança:** as classes específicas de colaboradores herdam atributos e comportamentos da classe principal `colaborador`.
+**Herança:** as classes específicas de colaboradores herdam atributos e comportamentos da classe principal `Colaborador`.
 
 **Polimorfismo:** utilização do método `calcularSalarioFinal()` com implementações específicas para cada categoria profissional.
 
@@ -197,7 +197,7 @@ As informações são distribuídas em três tabelas, de acordo com a categoria 
 
 ### Estrutura das tabelas
 
-**Tabela: `colaborador`**
+**Tabela: `Colaborador`**
 
 Armazena os colaboradores padrão.
 

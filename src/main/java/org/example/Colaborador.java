@@ -1,11 +1,11 @@
 package org.example;
 
-public class colaborador {
+public class Colaborador {
     protected int matricula;
     protected String nome;
     protected double salarioBase;
 
-    public colaborador(int matricula, String nome, double salarioBase)
+    public Colaborador(int matricula, String nome, double salarioBase)
     {
         this.matricula = matricula;
         this.nome = nome;

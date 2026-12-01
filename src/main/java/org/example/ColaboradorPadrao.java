@@ -1,8 +1,6 @@
 package org.example;
 
-import org.example.colaborador;
-
-public class ColaboradorPadrao extends colaborador {
+public class ColaboradorPadrao extends Colaborador {
 
     public ColaboradorPadrao(int matricula, String nome, double salarioBase)
     {
