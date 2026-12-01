@@ -336,16 +336,102 @@ public class Main {
     }
 
     public static void gerarFolhaPagamento(List<colaborador> colaboradores) {
-        System.out.println("Folha de Pagamento:");
 
-        double totalSalarios = 0.0;
+        Scanner scanner = new Scanner(System.in);
+        int escolhaPagamento;
+        int matricula;
 
-        for (colaborador c : colaboradores) {
-            System.out.println("Matricula: " + c.getMatricula() + ", Nome: " + c.getNome() + ", Salario Final: R$ " + c.calcularSalarioFinal());
-            totalSalarios += c.calcularSalarioFinal();
+        System.out.printf("Geração de folha de pagamento");
+        System.out.println("\n1 - Folha de pagamento individual\n2 - Folha de pagamento geral");
+        escolhaPagamento = scanner.nextInt();
+
+        switch (escolhaPagamento){
+            case 1 -> {
+                try {
+                    System.out.print("Digite a matrícula do colaborador (0 para voltar): ");
+                    matricula = scanner.nextInt();
+
+                    // Verifica se o usuário deseja sair
+                    if (matricula == 0) {
+                        System.out.println("Folha cancelada!");
+                        return;
+                    } else {
+
+                        if (matricula < 0) {
+                            System.out.println("Matrícula inválida!");
+                            return;
+                        }
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrada inválida, digite apenas números inteiros!");
+                    return;
+                }
+
+                colaborador colaboradorEncontrado = null;
+
+                // Procura o colaborador pela matrícula
+                for (colaborador c : colaboradores) {
+                    if (c.getMatricula() == matricula) {
+                        colaboradorEncontrado = c;
+                        break;
+                    }
+                }
+
+                // Verifica se o colaborador foi encontrado
+                if (colaboradorEncontrado == null) {
+                    System.out.println("Colaborador nao encontrado!");
+                    return;
+                }
+
+                System.out.println("\n========== FOLHA DE PAGAMENTO ==========");
+                System.out.println("Matricula: " + colaboradorEncontrado.getMatricula());
+                System.out.println("Nome: " + colaboradorEncontrado.getNome());
+                System.out.println("Tipo: " + colaboradorEncontrado.getClass().getSimpleName());
+                System.out.println("Salario base: R$ " + colaboradorEncontrado.getSalarioBase());
+
+                double adicional = 0.0;
+
+                // Verifica o tipo de colaborador e calcula o adicional
+                if (colaboradorEncontrado instanceof ColaboradorComissionado) {
+
+                    ColaboradorComissionado c = (ColaboradorComissionado) colaboradorEncontrado;
+
+                    adicional = c.getValorVendas() * (c.getPercentualComissao() / 100);
+
+                    System.out.println("Valor das vendas: R$ " + c.getValorVendas());
+                    System.out.println("Percentual de comissao: " + c.getPercentualComissao() + "%");
+                    System.out.println("Comissao: R$ " + adicional);
+
+                } else if (colaboradorEncontrado instanceof ColaboradorProducao) {
+
+                    ColaboradorProducao c = (ColaboradorProducao) colaboradorEncontrado;
+
+                    adicional = c.getQuantidadePecas() * c.getValorPorPeca();
+
+                    System.out.println("Quantidade de pecas: " + c.getQuantidadePecas());
+                    System.out.println("Valor por peca: R$ " + c.getValorPorPeca());
+                    System.out.println("Adicional por producao: R$ " + adicional);
+
+                } else {
+
+                    System.out.println("Adicional: R$ 0,00");
+                }
+
+                System.out.println("---------------------------------------");
+                System.out.println("Salario total: R$ " + colaboradorEncontrado.calcularSalarioFinal());
+                System.out.println("=======================================");
+            }
+            case 2 -> {
+                double totalSalarios = 0.0;
+
+                for (colaborador c : colaboradores) {
+                    System.out.println("Matricula: " + c.getMatricula() + ", Nome: " + c.getNome() + ", Salario Final: R$ " + c.calcularSalarioFinal());
+                    totalSalarios += c.calcularSalarioFinal();
+                }
+                System.out.println("------------------------");
+                System.out.println("Total de salarios: R$ " + totalSalarios);
+            }
         }
-        System.out.println("------------------------");
-        System.out.println("Total de salarios: R$ " + totalSalarios);
     }
 
     public static void listarColaboradores(List<colaborador> colaboradores) {
