@@ -474,6 +474,50 @@ public class Main {
 
                     colaboradorEncontrado.setMatricula(novaMatricula);
                     System.out.println("Matrícula atualizada!");
+
+                    if (colaboradorEncontrado instanceof ColaboradorComissionado){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_comissionado SET matricula = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setInt(1, novaMatricula);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    }else if (colaboradorEncontrado instanceof ColaboradorProducao){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_producao SET matricula = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setInt(1, novaMatricula);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    } else{
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador SET matricula = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setInt(1, novaMatricula);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
                 }
 
                 case 2 -> {
@@ -488,6 +532,50 @@ public class Main {
                         }
 
                         System.out.println("Nome inválido! Digite um nome não vazio.");
+                    }
+
+                    if (colaboradorEncontrado instanceof ColaboradorComissionado){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_comissionado SET nome = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setString(1, novoNome);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    } else if (colaboradorEncontrado instanceof ColaboradorProducao){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_producao SET nome = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setString(1, novoNome);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    } else {
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador SET nome = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setString(1, novoNome);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
                     }
 
                     colaboradorEncontrado.setNome(novoNome);
@@ -512,6 +600,50 @@ public class Main {
                         } else {
                             System.out.println("Digite um valor numérico válido!");
                             scanner.nextLine();
+                        }
+                    }
+
+                    if (colaboradorEncontrado instanceof ColaboradorComissionado){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_comissionado SET salarioBase = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novoSalario);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    }else if (colaboradorEncontrado instanceof ColaboradorProducao){
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_producao SET salarioBase = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novoSalario);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+                    } else {
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador SET salarioBase = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novoSalario);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
                         }
                     }
 
@@ -540,6 +672,20 @@ public class Main {
                                 System.out.println("Digite um valor numérico válido!");
                                 scanner.nextLine();
                             }
+                        }
+
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_comissionado SET valor_vendas = ? WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novasVendas);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
                         }
 
                         c.setValorVendas(novasVendas);
@@ -573,6 +719,21 @@ public class Main {
                             }
                         }
 
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_comissionado SET percentual_comissao = ?" +
+                                    " WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novoPercentual);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+
                         c.setPercentualComissao(novoPercentual);
                         System.out.println("Percentual de comissão atualizado!");
 
@@ -602,6 +763,21 @@ public class Main {
                                 System.out.println("Digite um valor numérico válido!");
                                 scanner.nextLine();
                             }
+                        }
+
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_producao SET valor_por_peca = ?" +
+                                    " WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novoValorPorPeca);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
                         }
 
                         p.setValorPorPeca(novoValorPorPeca);
@@ -635,6 +811,21 @@ public class Main {
                             }
                         }
 
+                        try {
+                            Connection connection = DataBaseConnection.getInstace().connection();
+
+                            PreparedStatement updateColaborador = connection.prepareStatement("UPDATE public.colaborador_producao SET quantidade_pecas = ?" +
+                                    " WHERE matricula = ?;"
+                            );
+
+                            updateColaborador.setDouble(1, novaQuantidade);
+                            updateColaborador.setInt(2, matriculaBusca);
+
+                            updateColaborador.executeUpdate();
+                        } catch (SQLException ex) {
+                            ex.printStackTrace();
+                        }
+
                         p.setQuantidadePecas(novaQuantidade);
                         System.out.println("Quantidade de peças atualizada!");
 
@@ -645,9 +836,6 @@ public class Main {
 
                 default -> System.out.println("Opção inválida!");
             }
-
-            System.out.println("\nDados atuais do colaborador:");
-            colaboradorEncontrado.exibirDados();
         }
     }
 }
