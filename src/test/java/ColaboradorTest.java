@@ -35,4 +35,22 @@ public class ColaboradorTest {
         // Verifica se o salário final está correto
         assertEquals(2500.00, salarioFinal, 0.001);
     }
+    @Test
+    void deveCalcularSalarioFinalDeColaboradorProducao() {
+
+        // Cria uma colaboradora de produção
+        ColaboradorProducao carla = new ColaboradorProducao(
+                1003,
+                "Carla Dias",
+                1800.00,
+                200,
+                2.50
+        );
+
+        // Calcula o salário final
+        double salarioFinal = carla.calcularSalarioFinal();
+
+        // Verifica se o salário final está correto
+        assertEquals(2300.00, salarioFinal, 0.001);
+    }
 }
