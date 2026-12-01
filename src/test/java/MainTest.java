@@ -1,6 +1,7 @@
 import org.example.*;
 import org.example.connection.DataBaseConnection;
 import org.junit.jupiter.api.Test;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -178,6 +179,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveCadastrarColaboradorComNomeVazio() {
 
@@ -238,6 +240,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAceitarSalarioNegativo() {
 
@@ -301,6 +304,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void deveAceitarSalarioBaseZero() {
 
@@ -353,6 +357,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAceitarVendasNegativas() {
 
@@ -425,6 +430,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAceitarPercentualComissaoNegativo() {
 
@@ -497,6 +503,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAceitarQuantidadeProduzidaNegativa() {
 
@@ -569,6 +576,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAceitarValorPorPecaNegativo() {
 
@@ -641,6 +649,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAceitarLetrasNaMatricula() {
 
@@ -671,6 +680,7 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+
     @Test
     void naoDeveAceitarLetrasNoSalario() {
 
@@ -701,6 +711,7 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+
     @Test
     void naoDeveAceitarLetrasNaOpcaoMenu() {
 
@@ -731,6 +742,7 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+
     @Test
     void deveListarOsTresTiposDeColaboradores() {
 
@@ -1013,6 +1025,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void naoDeveAlterarColaboradorComMatriculaInexistente() {
 
@@ -1047,6 +1060,7 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+
     @Test
     void naoDeveExcluirColaboradorComMatriculaInexistente() {
 
@@ -1081,6 +1095,7 @@ public class MainTest {
             System.setOut(saidaOriginal);
         }
     }
+
     @Test
     void deveGerarFolhaPagamentoDosTresColaboradores() {
 
@@ -1168,6 +1183,7 @@ public class MainTest {
             }
         }
     }
+
     @Test
     void deveGerarFolhaIndividualSomenteDaCarla() {
         // Salva as configurações originais
@@ -1250,6 +1266,57 @@ public class MainTest {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
+        }
+    }
+
+    @Test
+    void deveExibirResumoDaFolhaDePagamentoDosTresColaboradores() {
+
+        // Salva as configurações originais
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            // Cadastra os três colaboradores do DS-01
+            colaboradores.add(new ColaboradorPadrao(
+                    1001, "Ana Souza", 3000.00
+            ));
+
+            colaboradores.add(new ColaboradorComissionado(
+                    1002, "Bruno Lima", 2000.00, 10000.00, 5.00
+            ));
+
+            colaboradores.add(new ColaboradorProducao(
+                    1003, "Carla Dias", 1800.00, 200, 2.50
+            ));
+
+            // Captura a saída do console
+            System.setOut(new PrintStream(saida));
+
+            // Exibe o resumo da folha de pagamento
+            exibirResumoFolhaPagamento(colaboradores);
+
+            String resultado = saida.toString();
+
+            // Verifica a quantidade de colaboradores
+            assertEquals(3, colaboradores.size());
+
+            // Verifica o título
+            assertTrue(resultado.contains("========== RESUMO DA FOLHA DE PAGAMENTO =========="));
+
+            // Verifica o total por categoria
+            assertTrue(resultado.contains("Total de colaboradores padrão: R$ 3000.0"));
+            assertTrue(resultado.contains("Total de colaboradores comissionados: R$ 2500.0"));
+            assertTrue(resultado.contains("Total de colaboradores por produção: R$ 2300.0"));
+
+            // Verifica o total geral
+            assertTrue(resultado.contains("Total geral de salários: R$ 7800.0"));
+
+        } finally {
+            System.setOut(saidaOriginal);
         }
     }
 }

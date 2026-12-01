@@ -324,7 +324,7 @@ public class Main {
         }
     }
 
-    private static void exibirResumoFolhaPagamento(List<colaborador> colaboradores) {
+    public static void exibirResumoFolhaPagamento(List<colaborador> colaboradores) {
 
         System.out.println("========== RESUMO DA FOLHA DE PAGAMENTO ==========");
 
