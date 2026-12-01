@@ -1013,5 +1013,73 @@ public class MainTest {
             }
         }
     }
+    @Test
+    void naoDeveAlterarColaboradorComMatriculaInexistente() {
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            colaboradores.add(new ColaboradorPadrao(1001, "Ana Souza", 3000));
+
+            System.setOut(new PrintStream(saida));
+
+            // Informa matrícula inexistente
+            String dados = "9999\n";
+
+            System.setIn(new ByteArrayInputStream(dados.getBytes()));
+
+            editarColaborador(colaboradores);
+
+            // Verifica se a Ana continua na lista
+            assertEquals(1, colaboradores.size());
+            assertEquals(1001, colaboradores.get(0).getMatricula());
+
+            // Verifica a mensagem de erro
+            assertTrue(saida.toString().contains("Colaborador não encontrado"));
+
+        } finally {
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+        }
+    }
+    @Test
+    void naoDeveExcluirColaboradorComMatriculaInexistente() {
+
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            colaboradores.add(new ColaboradorPadrao(1001, "Ana Souza", 3000));
+
+            System.setOut(new PrintStream(saida));
+
+            // Informa matrícula inexistente
+            String dados = "9999\n";
+
+            System.setIn(new ByteArrayInputStream(dados.getBytes()));
+
+            editarColaborador(colaboradores);
+
+            // Verifica se nenhum colaborador foi excluído
+            assertEquals(1, colaboradores.size());
+            assertEquals(1001, colaboradores.get(0).getMatricula());
+
+            // Verifica a mensagem de erro
+            assertTrue(saida.toString().contains("Colaborador não encontrado"));
+
+        } finally {
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+        }
+    }
 }
 
