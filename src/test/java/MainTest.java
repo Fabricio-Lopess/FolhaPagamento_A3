@@ -41,7 +41,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1001, cadastrado.getMatricula());
@@ -87,7 +87,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1002, cadastrado.getMatricula());
@@ -145,7 +145,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1003, cadastrado.getMatricula());
@@ -209,7 +209,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o nome vazio foi recusado
             assertTrue(saida.toString().contains(
@@ -272,7 +272,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se a mensagem de salário inválido foi apresentada
             assertTrue(saida.toString().contains(
@@ -331,7 +331,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica os dados cadastrados
             assertEquals(1006, cadastrado.getMatricula());
@@ -389,7 +389,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é comissionado
             assertInstanceOf(ColaboradorComissionado.class, cadastrado);
@@ -462,7 +462,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é comissionado
             assertInstanceOf(ColaboradorComissionado.class, cadastrado);
@@ -535,7 +535,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é por produção
             assertInstanceOf(ColaboradorProducao.class, cadastrado);
@@ -608,7 +608,7 @@ public class MainTest {
             assertEquals(1, colaboradores.size());
 
             // Recupera o colaborador cadastrado
-            colaborador cadastrado = colaboradores.get(0);
+            colaborador cadastrado = colaboradores.getFirst();
 
             // Verifica se o colaborador é por produção
             assertInstanceOf(ColaboradorProducao.class, cadastrado);
@@ -902,9 +902,9 @@ public class MainTest {
 
             // Verifica se Ana foi cadastrada
             assertEquals(1, colaboradores.size());
-            assertEquals("Ana Souza", colaboradores.get(0).getNome());
+            assertEquals("Ana Souza", colaboradores.getFirst().getNome());
             assertEquals(3000.00,
-                    colaboradores.get(0).getSalarioBase(), 0.001);
+                    colaboradores.getFirst().getSalarioBase(), 0.001);
 
             // 2. Simula as entradas da edição
             String dadosEdicao =
@@ -983,7 +983,7 @@ public class MainTest {
 
             // Verifica se Ana foi cadastrada
             assertEquals(1, colaboradores.size());
-            assertEquals("Ana Souza", colaboradores.get(0).getNome());
+            assertEquals("Ana Souza", colaboradores.getFirst().getNome());
 
             // 2. Simula a exclusão da Ana
             String dadosExclusao = "1001\n8\n0\n";
@@ -1050,7 +1050,7 @@ public class MainTest {
 
             // Verifica se a Ana continua na lista
             assertEquals(1, colaboradores.size());
-            assertEquals(1001, colaboradores.get(0).getMatricula());
+            assertEquals(1001, colaboradores.getFirst().getMatricula());
 
             // Verifica a mensagem de erro
             assertTrue(saida.toString().contains("Colaborador não encontrado"));
@@ -1085,7 +1085,7 @@ public class MainTest {
 
             // Verifica se nenhum colaborador foi excluído
             assertEquals(1, colaboradores.size());
-            assertEquals(1001, colaboradores.get(0).getMatricula());
+            assertEquals(1001, colaboradores.getFirst().getMatricula());
 
             // Verifica a mensagem de erro
             assertTrue(saida.toString().contains("Colaborador não encontrado"));
