@@ -46,5 +46,6 @@ public class colaborador {
     }
 
     public void setSalarioBase(double novoSalario) {
+        this.salarioBase = novoSalario;
     }
 }
