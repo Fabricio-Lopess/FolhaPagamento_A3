@@ -11,8 +11,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import static org.example.Main.CadastraColaborador;
-import static org.example.Main.editarColaborador;
+
+import static org.example.Main.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
@@ -779,7 +779,7 @@ public class MainTest {
             );
 
             // Executa o método de listagem
-            Main.listarColaboradores(colaboradores);
+            listarColaboradores(colaboradores);
 
             // Captura tudo que foi exibido no console
             String resultado = saida.toString();
@@ -904,19 +904,19 @@ public class MainTest {
             System.setIn(new ByteArrayInputStream(
                     dadosEdicao.getBytes()));
 
-// Executa a edição
+            // Executa a edição
             editarColaborador(colaboradores);
 
-// Verifica o resultado da edição
+            // Verifica o resultado da edição
             colaborador ana = colaboradores.get(0);
 
-// Exibe o resultado para diagnóstico
+            // Exibe o resultado para diagnóstico
             System.err.println("Salário após edição: " +
                     ana.getSalarioBase());
 
             System.err.println("Saída do sistema: " + saida);
 
-// Verificações
+            // Verificações
             assertEquals(3200.00, ana.getSalarioBase(), 0.001);
 
             // Verifica a mensagem de atualização
@@ -931,6 +931,76 @@ public class MainTest {
             // Restaura as configurações originais
             System.setIn(entradaOriginal);
             System.setOut(saidaOriginal);
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
+    @Test
+    void deveCadastrarExcluirAnaEVerificarLista() {
+
+        // Salva as configurações originais
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+
+            // Cria a lista de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            System.setOut(new PrintStream(saida));
+
+            // 1. Simula as entradas do cadastro
+            String dadosCadastro = "1001\n" + "Ana Souza\n" + "3000\n";
+
+            System.setIn(new ByteArrayInputStream(
+                    dadosCadastro.getBytes()));
+
+            // Cadastra Ana como colaboradora padrão
+            CadastraColaborador(colaboradores, 1);
+
+            // Verifica se Ana foi cadastrada
+            assertEquals(1, colaboradores.size());
+            assertEquals("Ana Souza", colaboradores.get(0).getNome());
+
+            // 2. Simula a exclusão da Ana
+            String dadosExclusao = "1001\n8\n0\n";
+
+            System.setIn(new ByteArrayInputStream(
+                    dadosExclusao.getBytes()));
+
+            // Executa a exclusão através do método de edição
+            editarColaborador(colaboradores);
+
+            // Verifica se a Ana foi removida da lista
+            assertTrue(colaboradores.isEmpty());
+
+            // Captura somente a saída da listagem
+            ByteArrayOutputStream saidaLista = new ByteArrayOutputStream();
+            System.setOut(new PrintStream(saidaLista));
+
+            listarColaboradores(colaboradores);
+
+            // Verifica se a lista foi exibida sem a Ana
+            assertTrue(saidaLista.toString().contains("Lista de Colaboradores:"));
+            assertFalse(saidaLista.toString().contains("Ana Souza"));
+
+        } finally {
+
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+
             try {
                 Connection connection = DataBaseConnection.getInstace().connection();
 
