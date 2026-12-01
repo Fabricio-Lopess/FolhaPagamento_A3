@@ -560,7 +560,7 @@ public class MainTest {
             try {
                 Connection connection = DataBaseConnection.getInstace().connection();
 
-                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1009;"
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao WHERE nome = 'Ana Souza' AND matricula = 1009;"
                 );
 
                 deleteColaborador.executeUpdate();
