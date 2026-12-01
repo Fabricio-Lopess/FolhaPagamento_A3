@@ -11,7 +11,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-
+import static org.example.Main.CadastraColaborador;
+import static org.example.Main.editarColaborador;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MainTest {
@@ -33,7 +34,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
-            Main.CadastraColaborador(colaboradores, 1);
+            CadastraColaborador(colaboradores, 1);
 
             // Verifica se o colaborador foi adicionado
             assertEquals(1, colaboradores.size());
@@ -79,7 +80,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador comissionado
-            Main.CadastraColaborador(colaboradores, 2);
+            CadastraColaborador(colaboradores, 2);
 
             // Verifica se o colaborador foi adicionado
             assertEquals(1, colaboradores.size());
@@ -137,7 +138,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador por produção
-            Main.CadastraColaborador(colaboradores, 3);
+            CadastraColaborador(colaboradores, 3);
 
             // Verifica se o colaborador foi adicionado
             assertEquals(1, colaboradores.size());
@@ -200,7 +201,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
-            Main.CadastraColaborador(colaboradores, 1);
+            CadastraColaborador(colaboradores, 1);
 
             // Verifica se o colaborador foi adicionado
             assertEquals(1, colaboradores.size());
@@ -262,7 +263,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
-            Main.CadastraColaborador(colaboradores, 1);
+            CadastraColaborador(colaboradores, 1);
 
             // Verifica se o cadastro foi realizado após corrigir o salário
             assertEquals(1, colaboradores.size());
@@ -320,7 +321,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador padrão
-            Main.CadastraColaborador(colaboradores, 1);
+            CadastraColaborador(colaboradores, 1);
 
             // Verifica se o colaborador foi adicionado
             assertEquals(1, colaboradores.size());
@@ -377,7 +378,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador comissionado
-            Main.CadastraColaborador(colaboradores, 2);
+            CadastraColaborador(colaboradores, 2);
 
             // Verifica se o colaborador foi cadastrado
             assertEquals(1, colaboradores.size());
@@ -449,7 +450,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador comissionado
-            Main.CadastraColaborador(colaboradores, 2);
+            CadastraColaborador(colaboradores, 2);
 
             // Verifica se o colaborador foi cadastrado
             assertEquals(1, colaboradores.size());
@@ -521,7 +522,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador por produção
-            Main.CadastraColaborador(colaboradores, 3);
+            CadastraColaborador(colaboradores, 3);
 
             // Verifica se o colaborador foi cadastrado
             assertEquals(1, colaboradores.size());
@@ -593,7 +594,7 @@ public class MainTest {
             List<colaborador> colaboradores = new ArrayList<>();
 
             // Executa o cadastro de colaborador por produção
-            Main.CadastraColaborador(colaboradores, 3);
+            CadastraColaborador(colaboradores, 3);
 
             // Verifica se o colaborador foi cadastrado
             assertEquals(1, colaboradores.size());
@@ -657,7 +658,7 @@ public class MainTest {
 
             List<colaborador> colaboradores = new ArrayList<>();
 
-            Main.CadastraColaborador(colaboradores, 1);
+            CadastraColaborador(colaboradores, 1);
 
             // Verifica se nenhum colaborador foi cadastrado
             assertEquals(0, colaboradores.size());
@@ -687,7 +688,7 @@ public class MainTest {
 
             List<colaborador> colaboradores = new ArrayList<>();
 
-            Main.CadastraColaborador(colaboradores, 1);
+            CadastraColaborador(colaboradores, 1);
 
             // Verifica se nenhum colaborador foi cadastrado
             assertEquals(0, colaboradores.size());
@@ -853,6 +854,87 @@ public class MainTest {
 
                 PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador_producao" +
                         " WHERE nome = 'Carla Dias' AND matricula = 1003;"
+                );
+
+                deleteColaborador.executeUpdate();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
+    @Test
+    void deveCadastrarAnaEditarSalarioEConsultarNovoValor() {
+
+        // Salva as configurações originais
+        InputStream entradaOriginal = System.in;
+        PrintStream saidaOriginal = System.out;
+
+        ByteArrayOutputStream saida = new ByteArrayOutputStream();
+
+        try {
+
+            // Cria a lista de colaboradores
+            List<colaborador> colaboradores = new ArrayList<>();
+
+            System.setOut(new PrintStream(saida));
+
+            // 1. Simula as entradas do cadastro
+            String dadosCadastro = "1001\n" + "Ana Souza\n" + "3000\n";
+
+            System.setIn(new ByteArrayInputStream(
+                    dadosCadastro.getBytes()));
+
+            // Cadastra Ana como colaboradora padrão
+            CadastraColaborador(colaboradores, 1);
+
+            // Verifica se Ana foi cadastrada
+            assertEquals(1, colaboradores.size());
+            assertEquals("Ana Souza", colaboradores.get(0).getNome());
+            assertEquals(3000.00,
+                    colaboradores.get(0).getSalarioBase(), 0.001);
+
+            // 2. Simula as entradas da edição
+            String dadosEdicao =
+                    "1001\n" +
+                            "3\n" +
+                            "3200\n" +
+                            "0\n";
+
+            System.setIn(new ByteArrayInputStream(
+                    dadosEdicao.getBytes()));
+
+// Executa a edição
+            editarColaborador(colaboradores);
+
+// Verifica o resultado da edição
+            colaborador ana = colaboradores.get(0);
+
+// Exibe o resultado para diagnóstico
+            System.err.println("Salário após edição: " +
+                    ana.getSalarioBase());
+
+            System.err.println("Saída do sistema: " + saida);
+
+// Verificações
+            assertEquals(3200.00, ana.getSalarioBase(), 0.001);
+
+            // Verifica a mensagem de atualização
+            assertTrue(saida.toString().contains(
+                    "Salário base atualizado!"));
+
+            // 4. Exibe os dados atualizados
+            ana.exibirDados();
+
+        } finally {
+
+            // Restaura as configurações originais
+            System.setIn(entradaOriginal);
+            System.setOut(saidaOriginal);
+            try {
+                Connection connection = DataBaseConnection.getInstace().connection();
+
+                PreparedStatement deleteColaborador = connection.prepareStatement("DELETE FROM public.colaborador WHERE nome = 'Ana Souza' AND matricula = 1001;"
                 );
 
                 deleteColaborador.executeUpdate();
